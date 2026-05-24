@@ -1,0 +1,28 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "agent": {
+    "frontend-ui": {
+      "description": "React frontend developer — builds UI components, pages, responsive CSS, dark mode",
+      "mode": "subagent",
+      "color": "#4F46E5"
+    },
+    "backend-api": {
+      "description": "Express API developer — builds routes, middleware, file upload, PDF, email",
+      "mode": "subagent",
+      "color": "#0D9488"
+    },
+    "database-auth": {
+      "description": "MongoDB + Auth specialist — schemas, indexes, JWT, bcrypt, seed data",
+      "mode": "subagent",
+      "color": "#F59E0B"
+    },
+    "reports-qa": {
+      "description": "Reports, testing, and deployment — charts, PDF, tests, CI/CD",
+      "mode": "subagent",
+      "color": "#10B981"
+    }
+  },
+  "skills": {
+    "paths": [".opencode/skills"]
+  }
+}

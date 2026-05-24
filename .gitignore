@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+*.log
+.DS_Store
+Thumbs.db
+.puppeteerrc.cjs
+server/take_screenshots.js
+server/start_tunnel.js
+server/start_tunnel.vbs
+server/run_tunnel.bat
+server/tunnel_url.log

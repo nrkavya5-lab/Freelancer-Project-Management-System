@@ -1,0 +1,48 @@
+@media (max-width: 1200px) {
+  .hide-xl { display: none !important; }
+}
+
+@media (max-width: 992px) {
+  .hide-lg { display: none !important; }
+}
+
+@media (max-width: 768px) {
+  .hide-md { display: none !important; }
+}
+
+@media (max-width: 576px) {
+  .hide-sm { display: none !important; }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    left: -280px;
+    top: 0;
+    bottom: 0;
+    z-index: 100;
+    transition: left 0.3s ease;
+  }
+  .sidebar.open { left: 0; }
+  .sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 99;
+  }
+}
+
+@media (max-width: 576px) {
+  .bottom-nav { display: flex !important; }
+  .main-content { padding-bottom: 70px; }
+}
+
+@media (min-width: 577px) {
+  .bottom-nav { display: none !important; }
+}
+
+@media (max-width: 768px) {
+  .rbc-calendar { font-size: 0.8rem; }
+  .rbc-toolbar { flex-direction: column; gap: 8px; }
+  .rbc-toolbar-label { font-size: 1rem; }
+}

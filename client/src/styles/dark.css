@@ -1,0 +1,26 @@
+/* ── Dark Mode Overrides ── */
+
+.dark table, .dark thead, .dark tbody, .dark tr, .dark td, .dark th {
+  border-color: var(--border-color) !important;
+}
+
+.dark table tr:nth-child(even) td {
+  background: rgba(255, 255, 255, 0.03) !important;
+}
+
+.dark .btn-outline {
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+.dark .btn-outline:hover {
+  background: var(--gray-700) !important;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: var(--bg-primary) !important;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: var(--border-color) !important;
+}
