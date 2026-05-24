@@ -93,7 +93,13 @@ cd ..
 
 ### Environment Variables
 
-Copy `server/.env.production` to `server/.env` and fill in your values.
+Create a `.env` file in the `server/` folder:
+
+```env
+PORT=5000
+MONGODB_URI=REPLACE_WITH_YOUR_MONGODB_URI
+JWT_SECRET=REPLACE_WITH_YOUR_JWT_SECRET
+```
 
 ### Seed the Database
 
