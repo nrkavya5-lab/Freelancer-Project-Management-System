@@ -93,15 +93,7 @@ cd ..
 
 ### Environment Variables
 
-Create a `.env` file in the `server/` folder:
-
-```env
-PORT=5000
-MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_jwt_secret_key
-EMAIL_USER=your_email@gmail.com
-EMAIL_PASS=your_app_password
-```
+Copy `server/.env.production` to `server/.env` and fill in your values.
 
 ### Seed the Database
 

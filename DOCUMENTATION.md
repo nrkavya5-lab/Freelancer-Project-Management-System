@@ -495,10 +495,7 @@ cd ../client && npm install
 cd ..
 
 # 3. Configure environment
-# Create server/.env with:
-#   PORT=5000
-#   MONGO_URI=REPLACE_WITH_YOUR_MONGODB_URI
-#   JWT_SECRET=your_secret_key
+# Copy server/.env.production to server/.env and fill in your values
 
 # 4. Seed the database with demo data
 cd server && npm run seed
@@ -563,28 +560,7 @@ Run with: `npm run test:client`
 
 ## 9. Environment Variables
 
-Create a `.env` file in the `server/` directory:
-
-```env
-# Server
-PORT=5000
-NODE_ENV=development
-
-# MongoDB
-MONGO_URI=REPLACE_WITH_YOUR_MONGODB_URI
-
-# JWT
-JWT_SECRET=your_random_jwt_secret_string
-JWT_EXPIRE=30d
-
-# Email (for password reset & notifications)
-EMAIL_SERVICE=gmail
-EMAIL_USER=your_email@gmail.com
-EMAIL_PASS=your_app_password
-
-# File Upload
-MAX_FILE_SIZE=10485760
-```
+Copy `server/.env.production` to `server/.env` and fill in your values.
 
 ---
 
