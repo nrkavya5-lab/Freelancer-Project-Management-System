@@ -12,19 +12,29 @@ const DEFAULT_USER = {
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(DEFAULT_USER)
-  const [token, setToken] = useState('dev-bypass-token')
   const [loading, setLoading] = useState(false)
 
-  api.defaults.headers.common['Authorization'] = 'Bearer dev-bypass-token'
+  const fetchUser = useCallback(async () => {
+    try {
+      const res = await api.get('/auth/me')
+      setUser(res.data.data)
+    } catch {}
+  }, [])
+
+  useEffect(() => { fetchUser() }, [fetchUser])
 
   const login = useCallback(async () => {}, [])
   const register = useCallback(async () => {}, [])
   const logout = useCallback(() => {}, [])
   const updateProfile = useCallback(async (data) => {
-    setUser(prev => ({ ...prev, ...data }))
-    return { success: true, data: { ...user, ...data } }
-  }, [user])
-  const updatePassword = useCallback(async () => ({ success: true }), [])
+    const res = await api.put('/auth/profile', data)
+    setUser(prev => ({ ...prev, ...res.data.data }))
+    return res.data
+  }, [])
+  const updatePassword = useCallback(async (currentPassword, newPassword) => {
+    const res = await api.put('/auth/password', { currentPassword, newPassword })
+    return res.data
+  }, [])
 
   return (
     <AuthContext.Provider value={{

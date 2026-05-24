@@ -36,7 +36,7 @@ export default function Settings() {
   const { theme, toggleTheme } = useTheme()
   const fileRef = useRef(null)
 
-  const [profile, setProfile] = useState({ name: user?.name || '', phone: user?.phone || '' })
+  const [profile, setProfile] = useState({ name: user?.name || '', email: user?.email || '', phone: user?.phone || '' })
   const [profileSaving, setProfileSaving] = useState(false)
 
   const [passwords, setPasswords] = useState({ currentPassword: '', newPassword: '', confirmPassword: '' })
@@ -91,7 +91,8 @@ export default function Settings() {
     try {
       const formData = new FormData()
       formData.append('avatar', file)
-      await axios.put('/auth/profile', formData, { headers: { 'Content-Type': 'multipart/form-data' } })
+      const res = await axios.put('/auth/profile', formData, { headers: { 'Content-Type': 'multipart/form-data' } })
+      if (res.data?.data?.avatar) setProfile(prev => ({ ...prev, avatar: res.data.data.avatar }))
       toast.success('Avatar updated')
     } catch {
       toast.error('Failed to update avatar')
@@ -169,9 +170,11 @@ export default function Settings() {
             <div>
               <label style={labelStyle}>Email</label>
               <input
-                style={{ ...inputStyle, opacity: 0.6, cursor: 'not-allowed' }}
-                value={user?.email || ''}
-                disabled
+                style={inputStyle}
+                value={profile.email}
+                onChange={(e) => setProfile({ ...profile, email: e.target.value })}
+                onFocus={inputFocus} onBlur={inputBlur}
+                placeholder="your@email.com"
               />
             </div>
             <div>

@@ -54,11 +54,10 @@ exports.getMe = asyncHandler(async (req, res, next) => {
 });
 
 exports.updateProfile = asyncHandler(async (req, res, next) => {
-  const { name, email, avatar } = req.body;
   const fields = {};
-  if (name) fields.name = name;
-  if (email) fields.email = email;
-  if (avatar) fields.avatar = avatar;
+  if (req.body.name) fields.name = req.body.name;
+  if (req.body.email) fields.email = req.body.email;
+  if (req.file) fields.avatar = '/uploads/' + req.file.filename;
 
   const user = await User.findByIdAndUpdate(req.user.id, fields, {
     new: true,
